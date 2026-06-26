@@ -119,7 +119,6 @@ function queensAttack(n, k, r_q, c_q, obstacles) {
         conditionToCheck: ({ position, queenPosition, sizeOfBoard }) => {
             const [queenRow, queenCol] = queenPosition;
             const [ row, col ] = position;
-            console.log({ row, col, queenRow, queenCol });
             return row < queenRow && col < queenCol && row > 0 && col > 0;
         },
         getPosition: (constant, startMovTemp, queenPosition) => { 
@@ -137,7 +136,7 @@ function queensAttack(n, k, r_q, c_q, obstacles) {
         conditionToCheck: ({ startMovTemp, constant, queenPosition, sizeOfBoard }) => {
             const row = queenPosition[0];
             const col = queenPosition[1];
-            return ((startMovTemp + row) <= sizeOfBoard) && (startMovTemp < col);
+            return ((startMovTemp + row) <= sizeOfBoard) && ((startMovTemp + col) <= sizeOfBoard);
         },
         getPosition: (constant, startMovTemp, queenPosition) => {
              return [queenPosition[0] + startMovTemp, queenPosition[1] + startMovTemp]; 
@@ -205,47 +204,10 @@ function printBoard(n, filteredDiagnalMoves, obstacles) {
         });
     });
     // reverse the ordering of the board
-    //console.log(reversedBoard);
     const reversedRowBoard = board.reverse();
     return reversedRowBoard;
 }
 
 
-/**
- * 
- * 
- * console.log('test case 1 with board of 6 and queen at 3,3');
-let possibleMoves = queensAttack(6, 0, 3, 3, []);
-let boardWithMoves = console.log(printBoard(6, possibleMoves, []), possibleMoves, possibleMoves.length);
+export { queensAttack, printBoard };
 
-console.log('test case 2 with board of 5 and queen at 3,3');
-possibleMoves = queensAttack(5, 1, 3, 3, []);
-boardWithMoves = console.log(printBoard(5, possibleMoves, []), possibleMoves, possibleMoves.length);
-
-console.log('test case 3 with board of 5 and queen at 3,3 and obstacle at 4,4');
-possibleMoves = queensAttack(5, 1, 3, 3, [[4, 4]]);
-boardWithMoves = console.log(printBoard(5, possibleMoves, [[4, 4]]), possibleMoves, possibleMoves.length);
-console.log('test case 3 with board of 5 and queen at 3,3 and obstacle at 2,2');
-possibleMoves = queensAttack(5, 1, 3, 3, [[2, 2]]);
-boardWithMoves = console.log(printBoard(5, possibleMoves, [[2, 2]]), possibleMoves, possibleMoves.length);
-
-// 4 0 4 4
-console.log('test case 4 with board of 4 and queen at 4,4');
-possibleMoves = queensAttack(4, 0, 4, 4, []);
-boardWithMoves = console.log(printBoard(4, possibleMoves, []), possibleMoves, possibleMoves.length);
-// 1 0 1 1
-console.log('test case 5 with board of 1 and queen at 1,1');
-possibleMoves = queensAttack(1, 0, 1, 1, []);
-boardWithMoves = console.log(printBoard(1, possibleMoves, []), possibleMoves, possibleMoves.length);
-
-
-// 5 3 4 3 5 5 4 2 2 3
-console.log('test case 6 with board of 5 and queen at 4,3 and obstacles at 5,5, 4,2, 2,3');
-possibleMoves = queensAttack(5, 3, 4, 3, [[5, 5], [4, 2], [2, 3]]);
-boardWithMoves = console.log(printBoard(5, possibleMoves, [[5, 5], [4, 2], [2, 3]]), possibleMoves, possibleMoves.length);
- * 
- */
-
-const expected = 308369;
-const output = queensAttack(100000, 0, 4187, 3169, []);
-console.log(output, expected);
